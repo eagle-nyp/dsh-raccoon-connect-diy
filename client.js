@@ -207,8 +207,8 @@ window.__ModuleLoader__.load({
           : (typeof m.rate === "number" ? h("span", { className: "rc-badge" }, `x${m.rate}`) : null))
     }
 
-    function RaccoonCard(props) {
-      const [open, setOpen] = React.useState(props.autoOpen === true)
+    function RaccoonCard() {
+      const [open, setOpen] = React.useState(true)
       const [active, setActive] = React.useState("account")
       const [status, setStatus] = React.useState(null)
       const [loadError, setLoadError] = React.useState(null)
@@ -250,10 +250,6 @@ window.__ModuleLoader__.load({
         const timer = setTimeout(() => void load(), 2000)
         return () => clearTimeout(timer)
       }, [open, status, load])
-
-      React.useEffect(() => {
-        if (props.autoOpen) setOpen(true)
-      }, [props.autoOpen])
 
       React.useEffect(() => {
         void load()
@@ -588,84 +584,16 @@ window.__ModuleLoader__.load({
           : null)
     }
 
-    /**
-     * Join any existing shared 《插件设置》 block, but keep this standalone
-     * 《小浣熊配置》 entry so other connectors do not claim its label.
-     * Uses the rendezvous protocol the
-     * sibling connect plugins use: wait for the host's `settings.section`,
-     * attach to the existing container when one is registered, otherwise
-     * register it (falling back to attaching when a sibling wins the race).
-     */
-    const SHARED_SECTION_SLOT = "settings.section"
-    const SHARED_SECTION_ID = "raccoon-settings"
-    const SHARED_SECTION_ORDER = 900
-    const SHARED_ITEM_SLOT = "plugin-settings.item"
-    const SHARED_ITEM_ID = "dsh-raccoon-connect-diy"
-    const SHARED_SECTION_LABEL = "小浣熊配置"
-    const OWN_SECTION_ID = `plugin-settings:${SHARED_SECTION_ID}`
-
-    function PluginSettingsSection(props) {
-      return h("div", { className: "rc-settings" }, props.renderSlot(SHARED_ITEM_SLOT, { autoOpen: true }))
-    }
-
     const inject = ["slots"]
 
     function apply(ctx) {
       try {
-        ctx.slots.inject(SHARED_SECTION_SLOT, () => {
-          try {
-            const registerContainer = () => {
-              const existing = ctx.slots.entries(SHARED_SECTION_SLOT).filter(Boolean)
-              if (existing.some((entry) => entry.options?.id === SHARED_SECTION_ID)) return undefined
-              const shared = existing.some((entry) => entry.options?.id === "plugin-settings")
-              const containerId = OWN_SECTION_ID
-              try {
-                return ctx.slots.register({
-                  name: SHARED_SECTION_SLOT,
-                  id: containerId,
-                  order: shared ? SHARED_SECTION_ORDER + 1 : SHARED_SECTION_ORDER,
-                  label: () => shared ? "小浣熊设置" : SHARED_SECTION_LABEL,
-                  children: { [SHARED_ITEM_SLOT]: { kind: "list", scope: "root" } },
-                }, PluginSettingsSection)
-              } catch (error) {
-                console.error("[dsh-raccoon-connect] shared plugin-settings block lost the race; attaching to the winner:", error)
-                note("container", error)
-                return undefined
-              }
-            }
-            const disposeItem = ctx.slots.inject(SHARED_ITEM_SLOT, () => ctx.slots.register({
-              name: SHARED_ITEM_SLOT,
-              id: SHARED_ITEM_ID,
-              order: 50,
-            }, (props) => h(RaccoonCard, props)))
-            let disposeContainer = registerContainer()
-            let migrating = false
-            const unsubscribe = ctx.slots.subscribe(SHARED_SECTION_SLOT, () => {
-              if (migrating) return
-              const existing = ctx.slots.entries(SHARED_SECTION_SLOT)
-              const ownEntry = existing.find((entry) => entry?.options?.id === OWN_SECTION_ID)
-              if (ownEntry && existing.some((entry) => entry?.options?.id === "plugin-settings")) {
-                migrating = true
-                try {
-                  ctx.slots.unregister?.(SHARED_SECTION_SLOT, OWN_SECTION_ID)
-                  disposeContainer = registerContainer() ?? disposeContainer
-                } finally {
-                  migrating = false
-                }
-              } else {
-                disposeContainer = registerContainer() ?? disposeContainer
-              }
-            })
-            return () => {
-              unsubscribe()
-              disposeItem()
-              disposeContainer?.()
-            }
-          } catch (error) {
-            console.error("[dsh-raccoon-connect] could not register the settings item:", error)
-            note("section-inject", error)
-          }
-        })
+        ctx.slots.inject("settings.section", () => ctx.slots.register({
+          name: "settings.section",
+          id: "raccoon-settings",
+          order: 901,
+          label: () => "小浣熊配置",
+        }, RaccoonCard))
       } catch (error) {
         console.error("[dsh-raccoon-connect] could not register the settings card:", error)
         note("apply", error)

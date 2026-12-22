@@ -1,6 +1,6 @@
 {
   "name": "dsh-raccoon-connect-diy",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": true,
   "description": "小浣熊连接器 DIY：在 DeepSeek Harness 使用商汤小浣熊模型，支持单账号自动签到。",
   "type": "module",

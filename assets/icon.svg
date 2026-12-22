@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Raccoon">
+  <defs>
+    <linearGradient id="rc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b6fd8"/>
+      <stop offset="1" stop-color="#1f3d7a"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#rc-bg)"/>
+  <path d="M14 22 L23 14 L28 23 Z" fill="#f2f5fb"/>
+  <path d="M50 22 L41 14 L36 23 Z" fill="#f2f5fb"/>
+  <ellipse cx="32" cy="36" rx="19" ry="16" fill="#f2f5fb"/>
+  <path d="M13 33 C17 27 26 27 31 32 C27 39 18 40 13 33 Z" fill="#25314a"/>
+  <path d="M51 33 C47 27 38 27 33 32 C37 39 46 40 51 33 Z" fill="#25314a"/>
+  <circle cx="22" cy="33" r="2.6" fill="#ffffff"/>
+  <circle cx="42" cy="33" r="2.6" fill="#ffffff"/>
+  <circle cx="22.4" cy="33.2" r="1.2" fill="#25314a"/>
+  <circle cx="41.6" cy="33.2" r="1.2" fill="#25314a"/>
+  <path d="M27 41 Q32 45 37 41 Q34 47 32 47 Q30 47 27 41 Z" fill="#25314a"/>
+</svg>
