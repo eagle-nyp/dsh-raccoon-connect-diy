@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Raccoon Connector DIY",
+    "description": "Use SenseTime Raccoon credits for chat. Sign in by QR, view points and control daily check-in (on by default) under Account. Reuses the original login and model settings. Do not enable both connectors together."
+  }
+}

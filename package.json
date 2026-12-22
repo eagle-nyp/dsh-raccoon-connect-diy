@@ -1,0 +1,73 @@
+{
+  "name": "dsh-raccoon-connect-diy",
+  "version": "0.1.3",
+  "private": true,
+  "description": "小浣熊连接器 DIY：在 DeepSeek Harness 使用商汤小浣熊模型，支持单账号自动签到。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./client.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./assets/icon.svg"
+  },
+  "icon": "./assets/icon.svg",
+  "files": [
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "assets",
+    "README.md",
+    "PRIVACY.md",
+    "LICENSE"
+  ],
+  "author": "eagle-nyp",
+  "contributors": ["nk6tnyvw2z-pixel (original connector)"],
+  "license": "MIT",
+  "homepage": "https://github.com/eagle-nyp/dsh-raccoon-connect-diy#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eagle-nyp/dsh-raccoon-connect-diy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/eagle-nyp/dsh-raccoon-connect-diy/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "xiaohuanxiong",
+    "llm",
+    "provider"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4",
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-credentials": ">=0.2.0-rc.2",
+    "@deepseek-ai/dsh-llm": ">=0.2.0-rc.2",
+    "@deepseek-ai/dsh-llm-pi-ai": ">=0.2.0-rc.2",
+    "@earendil-works/pi-ai": ">=0.85.1 <2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test --test-isolation=none test/daily.test.js test/identity.test.js"
+  }
+}
